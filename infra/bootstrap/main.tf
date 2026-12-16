@@ -14,7 +14,7 @@ resource "aws_s3_bucket" "tfstate" {
 
 resource "aws_s3_bucket_versioning" "tfstate" {
   bucket = aws_s3_bucket.tfstate.id
-  
+
   versioning_configuration {
     status = "Enabled"
   }
@@ -114,7 +114,7 @@ resource "aws_budgets_budget" "monthly" {
       subscriber_email_addresses = [var.alert_email]
     }
   }
-notification {
+  notification {
     comparison_operator        = "GREATER_THAN"
     threshold                  = 100
     threshold_type             = "PERCENTAGE"
@@ -123,3 +123,8 @@ notification {
   }
 }
 
+module "ecr_demo_app" {
+  source = "../modules/ecr"
+
+  name = "demo-app"
+}

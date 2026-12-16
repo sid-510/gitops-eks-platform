@@ -1,7 +1,7 @@
 terraform {
-    required_version = ">= 1.11"
+  required_version = ">= 1.11"
 
-    required_providers {
+  required_providers {
     aws = {
       source  = "hashicorp/aws"
       version = "~> 6.0"
@@ -15,9 +15,9 @@ provider "aws" {
 
   default_tags {
     tags = {
-        Project = "gitops-eks-platform"
-        ManagedBy = "terraform"
-        Component = "bootstrap"
+      Project   = "gitops-eks-platform"
+      ManagedBy = "terraform"
+      Component = "bootstrap"
     }
   }
 }
